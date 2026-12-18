@@ -702,5 +702,16 @@
     addEventListener("beforeprint", function () { els.forEach(function (el) { el.textContent = el.dataset.conta + (el.dataset.sufixo || ""); }); });
   })();
 </script>
+<!-- 18/12: contador de visitas e cliques no WhatsApp (GoatCounter, sem cookies) -->
+<script data-goatcounter="https://euemillyart.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>
+document.addEventListener("click", function (e) {
+  var a = e.target.closest && e.target.closest("a[href]");
+  if (!a || !window.goatcounter || !window.goatcounter.count) return;
+  var h = a.href, nome = (a.textContent || "").trim().replace(/\s+/g, " ").slice(0, 40) || "link";
+  if (h.indexOf("wa.me") > -1) window.goatcounter.count({path: "whats-" + nome, title: "Clique no WhatsApp", event: true});
+  else if (h.indexOf("instagram.com") > -1) window.goatcounter.count({path: "instagram", title: "Clique no Instagram", event: true});
+});
+</script>
 </body>
 </html>
